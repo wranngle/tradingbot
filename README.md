@@ -2,7 +2,7 @@
 
 A risk-first algorithmic trading lab. Strategies move through explicit
 **lifecycle stages** (`local → paper → live`) and must clear a pre-flight
-**risk gauntlet** — drawdown cap, leverage cap, position concentration cap —
+**risk gauntlet**: drawdown cap, leverage cap, position concentration cap,
 before any backtest or deployment runs. The point of this repo is not to
 maximize returns; it is to make unsafe configurations unrunnable.
 
@@ -11,13 +11,13 @@ maximize returns; it is to make unsafe configurations unrunnable.
 Every algorithm load is gated by a pre-flight check that validates the
 strategy config against three hardcoded caps:
 
-- **Max drawdown** — refuse if `config.max_drawdown_pct > 0.30`.
-- **Leverage** — refuse if `config.leverage > 2.0`.
-- **Position concentration** — refuse if `config.max_position_pct > 0.20`.
+- **Max drawdown**: refuse if `config.max_drawdown_pct > 0.30`.
+- **Leverage**: refuse if `config.leverage > 2.0`.
+- **Position concentration**: refuse if `config.max_position_pct > 0.20`.
 
 Violations raise `RiskGauntletError(cap_name, actual, allowed)` before any
 order, indicator, or universe selection is touched. The cap values are
-deliberately hardcoded in the gauntlet — the gauntlet is the boundary, not a
+deliberately hardcoded in the gauntlet: the gauntlet is the boundary, not a
 preference.
 
 ## Lifecycle stages
@@ -26,7 +26,7 @@ Strategies are tagged with a `stage` in `strategy.yaml`:
 
 | Stage | Notional cap | Purpose |
 |---|---|---|
-| `local` | $0 (paper, local stub) | Develop logic, run pytest, replay black-swan fixtures. |
+| `local` | configured `notional_cap` is currently 1000; no live broker connection | Develop logic, run pytest, replay black-swan fixtures. |
 | `paper` | exchange paper account | Forward-test against live market data, no real money. |
 | `live` | per-strategy `notional_cap` | Promoted only when paper-stage promotion criteria are met. |
 
