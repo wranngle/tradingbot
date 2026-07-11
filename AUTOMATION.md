@@ -13,13 +13,7 @@ autosync behavior should converge on that file.
 5. Repair tree-equivalent local divergence after squash merges.
 6. Stop on semantic conflicts, active leases, unsafe Git states, or secrets.
 
-## Local Commands
-
-```bash
-repo-automation.sh observe
-repo-automation.sh doctor
-repo-automation.sh policy
-```
+## Local Overrides
 
 `.autosync/policy.env`, `.autosync/pause`, and `.autosync/lease.json` are
 per-repo overrides. The generated contract is the default; local overrides are

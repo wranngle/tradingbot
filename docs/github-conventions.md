@@ -38,16 +38,6 @@ Three forms, deterministic templates (no LLM in the bootstrap path), shipped to 
 
 Each form has a required **Area** dropdown. The `issue-triage` workflow reads the dropdown and applies `a/<area>` automatically — you never label by hand.
 
-## Auto-fill via AI: `gh-issue.sh`
-
-```bash
-gh-issue.sh "voice agent fails on inputs > 8s"
-gh-issue.sh -t feat -a cli "ship --json flag"
-gh-issue.sh -t research -a infra "evaluate fly.io vs railway"
-```
-
-Wraps `llm.sh` to generate the form body from a one-liner, then `gh issue create`s with the right title prefix and labels.
-
 ## Issue → PR linkage
 
 PRs MUST reference an issue with `Closes #N` / `Fixes #N` in the body. The PR template enforces this. On merge, the issue auto-closes and (if Projects v2 is wired up) status flips to Done.

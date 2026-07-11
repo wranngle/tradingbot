@@ -38,5 +38,5 @@ jobs:
           existing=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json comments \
             --jq '[.comments[] | select(.author.login == "github-actions[bot]" and (.body | test("needs an issue link"))) ] | length' 2>/dev/null || echo 0)
           if [[ "$existing" -eq 0 ]]; then
-            gh pr comment "$PR_NUMBER" --repo "$REPO" --body $'This PR needs an issue link.\n\nAdd `Closes #N` / `Fixes #N` / `Resolves #N` to the description — or file an issue first via `gh-issue.sh`. Convention: every PR has an audit trail back to a problem statement.'
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body $'This PR needs an issue link.\n\nAdd `Closes #N` / `Fixes #N` / `Resolves #N` to the description — or file an issue first with `gh issue create`. Convention: every PR has an audit trail back to a problem statement.'
           fi
