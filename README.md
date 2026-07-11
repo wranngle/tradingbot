@@ -1,5 +1,26 @@
 # tradingbot
 
+> a quantConnect equities algorithm combining technical indicators and Kelly position sizing.
+
+[![CI](https://github.com/wranngle/tradingbot/actions/workflows/ci.yml/badge.svg)](https://github.com/wranngle/tradingbot/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/wranngle/tradingbot?color=A371F7)](./LICENSE) ![Status](https://img.shields.io/badge/status-active-brightgreen.svg)
+
+> [!NOTE]
+> Active personal project. Used in my own workflow. Issues triaged on a personal-time cadence.
+
+## Quick start
+
+```bash
+git clone https://github.com/wranngle/tradingbot.git
+cd tradingbot
+pip install pytest && pytest
+```
+
+This runs the local decision-logic and price-math test suite against a
+QuantConnect stub, no QuantConnect account required. Running the full
+algorithm needs a QuantConnect project; see Usage below.
+
+## What it does
+
 A risk-first algorithmic trading lab. Strategies move through explicit
 **lifecycle stages** (`local → paper → live`) and must clear a pre-flight
 **risk gauntlet**: drawdown cap, leverage cap, position concentration cap,
@@ -31,7 +52,8 @@ Strategies are tagged with a `stage` in `strategy.yaml`:
 | `live` | per-strategy `notional_cap` | Promoted only when paper-stage promotion criteria are met. |
 
 Promotion is not automatic. The strategy YAML records the criteria; the
-operator decides when to flip the stage.
+operator decides when to flip the stage. No strategy in this repo has been
+promoted past `local`.
 
 ## Usage
 
@@ -42,13 +64,6 @@ standalone script.
 2. Copy these Python files into the project root.
 3. Edit `config.py` for dates, cash, universe, and strategy flags.
 4. Run the backtest.
-
-Local logic tests use a small QuantConnect stub:
-
-```bash
-pip install pytest
-pytest
-```
 
 ## License
 
