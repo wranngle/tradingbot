@@ -1,0 +1,40 @@
+{
+  "repo": "wranngle/tradingbot",
+  "commit": "60eeb64 (origin/docs/restore-readme-stamp, detached worktree)",
+  "measured_at": "2026-07-11T12:16:00-05:00",
+  "artifact": "gauntlet.gif",
+  "measurements": {
+    "reject_output": {
+      "value": "RiskGauntletError: risk gauntlet: leverage_cap violated (actual=3.0, allowed<=2.0)",
+      "command": "python3 demo_gauntlet.py unsafe",
+      "exit_code": 1,
+      "real_classes": "config.Config(leverage=3.0) -> risk_gauntlet.RiskGauntlet().validate(), no mocks; AlgorithmImports stub from committed tests/conftest.py"
+    },
+    "accept_output": {
+      "value": "default Config (max_drawdown_pct=0.15, leverage=1.0, max_position_pct=0.1) passes silently",
+      "command": "python3 demo_gauntlet.py safe",
+      "exit_code": 0
+    },
+    "caps": {
+      "MAX_DRAWDOWN_CAP": 0.30,
+      "LEVERAGE_CAP": 2.0,
+      "POSITION_CONCENTRATION_CAP": 0.20,
+      "source": "risk_gauntlet.py:13-15"
+    },
+    "pytest_full_suite": {
+      "value": "126 passed in 3.36s",
+      "command": "python3 -m pytest -q"
+    },
+    "pytest_gauntlet_contract": {
+      "value": "4 passed in 0.04s",
+      "command": "python3 -m pytest tests/test_risk_gauntlet.py -q"
+    },
+    "gif": {
+      "encode": "vhs v0.11.0 (1200x720, FontSize 18, Padding 20, Catppuccin Frappe) -> ffmpeg fps=10 scale=720 lanczos palettegen/paletteuse",
+      "dimensions": "720x432",
+      "frames": 106,
+      "bytes": 43872
+    }
+  },
+  "caption_candidate": "Unsafe config rejected, safe default accepted."
+}

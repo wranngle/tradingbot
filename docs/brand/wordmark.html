@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1200px;height:320px;background:transparent;}
+  .wrap{
+    width:1200px;height:320px;display:flex;align-items:center;justify-content:center;
+    font-family:"Ubuntu Sans Mono","Ubuntu Mono","DejaVu Sans Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .prompt{
+    display:flex;
+    align-items:baseline;
+    gap:20px;
+  }
+  .chevron{
+    font-size:132px;
+    font-weight:700;
+    color:var(--ink);
+    opacity:0.55;
+    line-height:1;
+    transform:translateY(-4px);
+  }
+  .mark{
+    font-weight:700;
+    font-size:128px;
+    line-height:1;
+    letter-spacing:-2px;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .cursor{
+    width:14px;
+    height:104px;
+    background:var(--ink);
+    display:inline-block;
+    margin-left:4px;
+    transform:translateY(6px);
+  }
+</style></head>
+<body>
+  <div class="wrap">
+    <div class="prompt">
+      <span class="chevron">&gt;</span>
+      <span class="mark" id="mark">tradingbot</span>
+      <span class="cursor"></span>
+    </div>
+  </div>
+</body></html>
