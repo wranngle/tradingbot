@@ -25,8 +25,6 @@ htmlcov/
 # Runtime output / scratch
 logs/*
 !logs/.gitkeep
-old/*
-!old/.gitkeep
 *.log
 
 # Jupyter
@@ -108,3 +106,8 @@ old/*
 # Rendered risk-digest output
 out/
 # <<< dotfiles-managed gitignore <<<
+
+# Vendored dotfiles orchestration scripts (superseded by unified tooling; keep untracked if re-stamped)
+scripts/bin/repo-automation.sh
+scripts/bin/gh-issue.sh
+scripts/bin/github-hygiene.sh
